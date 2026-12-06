@@ -74,6 +74,7 @@ header.top{display:flex;justify-content:space-between;align-items:center;padding
 .app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:60px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
 .app img{width:84px;height:84px;border-radius:20px;box-shadow:var(--shadow)}
 .app .tx{flex:1;min-width:220px}.app h2{margin:0 0 4px;font-size:22px}.app p{margin:0;color:var(--muted)}
+#apkNote{width:100%;font-size:13px;color:var(--muted)}
 #iosHelp{display:none;width:100%;margin-top:4px;padding:12px 16px;border-radius:12px;background:var(--bg2);font-size:14px}
 body.standalone .app{display:none}
 .how{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:60px}
@@ -151,8 +152,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;text-align:center;co
 
   <section class="app" id="app">
     <img src="icon-192.png" alt="">
-    <div class="tx"><h2 data-i="appH">Get the app</h2><p data-i="appP">Add Wisdom Wallpapers to your home screen. Works offline.</p></div>
+    <div class="tx"><h2 data-i="appH">Get the app</h2><p data-i="appP">Add Wisdom Wallpapers to your home screen.</p></div>
     <button class="btn primary" id="installBtn" data-i="install">Install app</button>
+    <a class="btn ghost" id="apkBtn" href="https://github.com/dmartirosyan369-spec/wisdom-wallpapers/releases/download/apk/WisdomWallpapers.apk" data-i="apk">🤖 Android APK</a>
+    <div id="apkNote" data-i="apkNote"></div>
     <div id="iosHelp" data-i="iosHelp"></div>
   </section>
 
@@ -192,7 +195,7 @@ const T = {
       tap:"Tap a wallpaper to preview it.",howH:"How to set a wallpaper",
       s1:"Open a day and tap <b>Download</b>.",s2:"<b>iPhone:</b> Photos → open the image → Share → Use as Wallpaper.",
       s3:"<b>Android:</b> Gallery → open the image → ⋮ → Set as wallpaper.",foot:"Made with care · Free for personal use",
-      appH:"Get the app",appP:"Add Wisdom Wallpapers to your home screen. Works offline.",install:"Install app",
+      appH:"Get the app",appP:"Add Wisdom Wallpapers to your home screen.",install:"Install app",apk:"🤖 Android APK",apkNote:"APK for Android: changes your wallpaper automatically every day. Open the file and allow “install from this source” when asked.",
       iosHelp:"On iPhone: tap the Share button in Safari, then <b>Add to Home Screen</b>.",dl:"⬇ Download",day:"Day",today:"Today’s wallpaper"},
   hy:{brand:"ԽԵԼԱՑԻ ՊԱՏԿԵՐՆԵՐ",h1a:"Մի փոքր իմաստություն",h1b:"ամեն օրվա համար։",sub:"31 հեռախոսի պաստառ · Հայերեն և անգլերեն",
       intro:"Առակաց գրքից մեկ համար ամսվա յուրաքանչյուր օրվա համար՝ կյանքի կարճ դասով։ Ընտրեք այսօրվա պաստառը և դրեք հեռախոսի էկրանին։",
@@ -200,7 +203,7 @@ const T = {
       tap:"Սեղմեք պաստառի վրա՝ դիտելու համար։",howH:"Ինչպես դնել պաստառը",
       s1:"Բացեք օրը և սեղմեք <b>Ներբեռնել</b>։",s2:"<b>iPhone:</b> Photos → բացեք նկարը → Share → Use as Wallpaper։",
       s3:"<b>Android:</b> Gallery → բացեք նկարը → ⋮ → Set as wallpaper։",foot:"Պատրաստված է սիրով · Անվճար անձնական օգտագործման համար",
-      appH:"Ստացեք հավելվածը",appP:"Ավելացրեք Wisdom Wallpapers-ը գլխավոր էկրանին։ Աշխատում է առանց ինտերնետի։",install:"Տեղադրել հավելվածը",
+      appH:"Ստացեք հավելվածը",appP:"Ավելացրեք Wisdom Wallpapers-ը գլխավոր էկրանին։ Աշխատում է առանց ինտերնետի։",install:"Տեղադրել հավելվածը",apk:"🤖 Android APK",apkNote:"Android APK՝ ամեն օր ավտոմատ փոխում է պաստառը։ Բացեք ֆայլը և թույլատրեք տեղադրումն այս աղբյուրից։",
       iosHelp:"iPhone-ում՝ Safari-ում սեղմեք Share կոճակը, ապա <b>Add to Home Screen</b>։",dl:"⬇ Ներբեռնել",day:"Օր",today:"Այսօրվա պաստառը"}
 };
 let lang = 'en', cur = 1;
@@ -291,7 +294,7 @@ ib.style.display='none';
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='';});
 ib.onclick=async()=>{ if(!dp) return; dp.prompt(); await dp.userChoice; dp=null; ib.style.display='none'; };
 addEventListener('appinstalled',()=>document.body.classList.add('standalone'));
-if(isIOS) $('iosHelp').style.display='block';
+if(isIOS){ $('iosHelp').style.display='block'; $('apkBtn').style.display='none'; $('apkNote').style.display='none'; }
 </script>
 </body>
 </html>
